@@ -102,7 +102,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install a native MinGW-w64 GCC toolchain
-        uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         with:
           msystem: UCRT64
           update: true
@@ -163,7 +163,7 @@ jobs:
             build-essential pkg-config libgtk-3-dev libasound2-dev \
             g++-mingw-w64-x86-64
       - name: Initialize analysis
-        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -171,7 +171,7 @@ jobs:
         if: matrix.language == 'c-cpp'
         run: make -j2 all windows CXXFLAGS='-O2 -Wall -Wextra -Wpedantic -Werror'
       - name: Analyze
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:${{ matrix.language }}
 
